@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: novadesk-backend
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+app:
+  jwt:
+    secret: please-change-this-demo-secret-key-to-at-least-32-bytes
+    expire-hours: 24
+  upload:
+    dir: ./backend/uploads
+    deduplicate: true
+  llm:
+    provider: ollama
+    base-url: http://127.0.0.1:11434
+    model: qwen2.5:7b-instruct
+    api-key:
+    chat-path: /api/chat
+  retrieval:
+    top-k: 4
+    history-size: 6
+    chunk-size: 220
+    chunk-overlap: 40
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
